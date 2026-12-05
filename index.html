@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A patient-facing dialysis transition journey prototype for ISYE 557. Fictional information, with a portable plan and explicit handoff responsibility.">
+  <title>My Dialysis Journey · Patient prototype</title>
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <div class="demo-band">Interactive prototype · Fictional information · No messages are sent</div>
+  <header class="site-header">
+    <a href="#journey" class="brand" aria-label="My Dialysis Journey home"><span class="brand-mark" aria-hidden="true">◒</span><span>My Dialysis Journey</span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-button active" data-view="journey">My journey</button>
+      <button class="nav-button" data-view="records">My information</button>
+      <button class="nav-button" data-view="summary">Take my plan</button>
+    </nav>
+    
+  </header>
+  <main id="main-content">
+    <section id="journey-view" class="view" aria-labelledby="journey-title">
+      <div class="map-heading"><h1 id="journey-title">Your dialysis journey</h1><p>Choose a point on the map to explore that part of your care.</p></div>
+      <nav id="journey-axis" class="route" aria-label="Your journey map"></nav>
+      <p class="map-caption">Your steps may overlap. You can explore them in any order.</p>
+    </section>
+    <section id="records-view" class="view" aria-labelledby="records-title" hidden>
+      <div class="page-heading"><p class="eyebrow">MY INFORMATION</p><h1 id="records-title">Keep the important pieces together.</h1><p>See where an item came from, when it was checked, and what still needs a care-team review.</p></div>
+      <div class="notice">A patient-added item stays <strong>not yet checked</strong> until the relevant care team reviews it. Adding a document does not confirm a clinical plan.</div>
+      <div class="section-line"><h2>Information in this example</h2><button class="button secondary" id="sample-open">Add an example document</button></div><div id="records"></div>
+      <section class="quiet-section"><h2>What matters to me</h2><p id="priority-text"></p><button class="text-button" id="priority-open">Edit my priority</button></section><section class="quiet-section"><h2>Keep your own voice in the plan</h2><p>Your priorities and reported difficulties appear alongside care-team information, with their source clearly shown.</p><button class="text-button" id="records-concern-open">View or add a difficulty</button></section>
+    </section>
+    <section id="summary-view" class="view" aria-labelledby="summary-title" hidden>
+      <div class="page-heading"><p class="eyebrow">TAKE MY PLAN</p><h1 id="summary-title">A plan that can travel with you.</h1><p>Bring a copy to your next visit. The receiving team checks the information and confirms the work they will take on.</p></div>
+      <div class="summary-actions"><button class="button" id="download-plan">Download plan</button><button class="button secondary" id="print-plan">Print plan</button><span id="summary-version"></span></div>
+      <article class="portable-plan" id="portable-plan"></article>
+      <p class="small">This copy is a snapshot. Check its version and review date before using it. In a future service, teams would also transfer the plan directly through an agreed route.</p>
+    </section>
+  </main>
+  <footer><button class="text-button" id="about-open">About this prototype</button><button class="text-button" id="reset-demo">Reset example</button></footer>
+  <div class="toast" role="status" aria-live="polite" id="toast"></div>
+  <dialog id="stage-dialog" aria-labelledby="branch-title"><div class="dialog-top"><span id="branch-stage"></span><button class="close" data-close aria-label="Return to map">×</button></div><h2 id="branch-title" tabindex="-1"></h2><div id="branch-content"></div></dialog>
+  <dialog id="concern-dialog" aria-labelledby="concern-title"><form id="concern-form"><div class="dialog-top"><p class="eyebrow">MY VOICE</p><button type="button" class="close" data-close aria-label="Close">×</button></div><h2 id="concern-title">What is making this step difficult?</h2><p>Your care team would need to review and respond. Saving here changes this demonstration only.</p><label for="concern-category">Related to</label><select id="concern-category"><option>Transport or getting to a visit</option><option>Work or family responsibilities</option><option>Understanding the next step</option><option>Conflicting information</option><option>Something else</option></select><label for="concern-text">What would you like the team to know?</label><textarea id="concern-text" rows="4" maxlength="500" required placeholder="Use fictional details for this prototype."></textarea><label class="checkbox"><input type="checkbox" id="partner-help"> I would like to discuss involving a care partner</label><p class="small">Care-partner involvement is optional. No request is sent from this prototype.</p><div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button class="button" type="submit">Save in this demo</button></div></form></dialog>
+  <dialog id="priority-dialog" aria-labelledby="priority-title"><form id="priority-form"><div class="dialog-top"><p class="eyebrow">MY PRIORITY</p><button type="button" class="close" data-close aria-label="Close">×</button></div><h2 id="priority-title">What should the plan help you do?</h2><label for="priority-input">My priority</label><textarea id="priority-input" rows="3" required maxlength="180"></textarea><div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button class="button" type="submit">Save in this demo</button></div></form></dialog>
+  <dialog id="about-dialog" class="wide-dialog" aria-labelledby="about-title"><div class="dialog-top"><p class="eyebrow">FOR PRESENTATION & DESIGN REVIEW</p><button class="close" data-close aria-label="Close">×</button></div><h2 id="about-title">One shared format. Different settings.</h2><p>This patient-facing prototype organizes information around the journey from advanced CKD preparation through the first six months of dialysis. It is a proposed design, with no EHR connection or clinical validation.</p><div class="about-tabs" role="tablist" aria-label="Design review"><button role="tab" aria-selected="true" data-about="design">Design logic</button><button role="tab" aria-selected="false" data-about="alignment">Future hospital alignment</button><button role="tab" aria-selected="false" data-about="demo">Try a handoff</button></div><div id="about-body"></div></dialog>
+</body></html>
